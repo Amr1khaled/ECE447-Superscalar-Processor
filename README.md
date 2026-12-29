@@ -1,13 +1,13 @@
 # ECE447 · Superscalar processor
 
-Nile University · Advanced Computer Architecture · Fall 2026
+Advanced Computer Architecture
 
 Run the same program on a five-stage scalar processor and on three superscalar policies. Check final registers, RAM and the number of instructions committed before comparing cycle counts.
 
 ## Start in EDA Playground
 
-1. Open [ECE447_Start.html](playground/ECE447_Start.html) locally in a browser. Select **1 · Scalar** first. Use **Copy left** and **Copy right** to fill the two panes of [EDA Playground](https://www.edaplayground.com/). You can also paste [testbench.sv](playground/testbench.sv) on the left and [design.sv](playground/design.sv) on the right.
-2. Choose **SystemVerilog/Verilog**, **Icarus Verilog 12.0** and compile option `-g2012`. Leave automatic downloads and EPWave off for the first run.
+1. Open [ECE447_Start.html](playground/ECE447_Start.html) locally in a browser. Select **All four** for the demo. Use **Copy left** and **Copy right** to fill the two panes of [EDA Playground](https://www.edaplayground.com/). You can also paste [testbench.sv](playground/testbench.sv) on the left and [design.sv](playground/design.sv) on the right.
+2. Choose **SystemVerilog/Verilog**, **Icarus Verilog 12.0** and compile option `-g2012`. Enable EPWave for the live demo.
 3. Click **Run**. Read the result in the log. For the next milestone, change only `MILESTONE` on line 29 of the left pane or copy the left pane again from the guide.
 
 | MILESTONE | Question | Expected runs at width 2 |
@@ -18,7 +18,7 @@ Run the same program on a five-stage scalar processor and on three superscalar p
 | 4 | Which configuration finishes each benchmark in fewer cycles? | 360 |
 | 0 | All four reports in a single run | 360 |
 
-The saved source defaults to **0**. The guide opens at **1** for study. Milestone 4 and the combined version use the same test suite and print different reports. Each width runs 40 programs under nine configurations. For the four-ALU experiment, change `WIDTH` from 2 to 4 on line 33. This also changes the fetch, issue and commit widths.
+The saved source defaults to **0**. The demo opens at **0** for all milestones. Milestone 4 and the combined version use the same test suite and print different reports. Each width runs 40 programs under nine configurations. For the four-ALU experiment, change `WIDTH` from 2 to 4 on line 33. This also changes the fetch, issue and commit widths.
 
 ## Run the full regression in one command
 

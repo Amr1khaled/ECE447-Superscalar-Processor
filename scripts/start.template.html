@@ -8,12 +8,12 @@
 <body><main>
 <header><b><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#006851"/><path d="M4 21H9V11H15V21H21V11H27" stroke="#c1f3df" stroke-width="2" fill="none"/></svg> ECE447 &nbsp; / &nbsp; Processor lab</b>
 <a href="https://www.edaplayground.com/" rel="noopener noreferrer" target="_blank">Open EDA Playground ↗</a></header>
-<h1>Run one milestone at a time</h1>
+<h1>ECE447 processor demo</h1>
 <p>This page prepares the code. The simulation runs in EDA Playground.</p>
 <noscript>Enable JavaScript locally to copy the code or use the two .sv files in the playground folder.</noscript>
 <nav aria-label="Milestones" id="tabs"></nav>
 <section><div class="row settings"><h2>1. Paste the two files</h2><label>Issue width &nbsp;<select id="width"><option value="2">2 · Standard</option><option value="4">4 · Experiment</option></select></label></div>
-<p class="thin">Use <b>SystemVerilog/Verilog</b>, <b>Icarus Verilog 12.0</b> and <code>-g2012</code>. Leave automatic downloads and EPWave off for your first run.</p>
+<p class="thin">Use <b>SystemVerilog/Verilog</b>, <b>Icarus Verilog 12.0</b> and <code>-g2012</code>. For the demo, check <b>Open EPWave after run</b>. Leave the width at 2 and select <b>All four</b>.</p>
 <div class="panes">
 <div class="panel row"><div><span class="kicker">Left · testbench</span><strong>testbench.sv</strong></div><button class="copy" id="left">Copy left</button></div>
 <div class="panel row"><div><span class="kicker">Right · design</span><strong>design.sv</strong></div><button class="copy" id="right">Copy right</button></div>
@@ -22,8 +22,19 @@
 <section><div class="row"><h2>2. Press Run and check the log</h2><span id="tag" class="kicker"></span></div>
 <p id="goal"></p><pre><span id="insight"></span><span id="pass"></span></pre>
 <p class="note">These are expected results from the tested version. Your live run appears in the EDA Playground log.</p></section>
+<section><h2>3. Show the live waveform</h2>
+<p>In EPWave, choose <b>Get Signals</b> and expand <b>tb → wave</b>. Add only <code>clk</code>, <code>issued</code>, <code>committed</code>, <code>wait_data</code>, <code>pc0</code> and <code>pc1</code>. Set the counters and addresses to unsigned decimal.</p>
+<p>For the two-wide <b>All four</b> run, show <b>860000 to 1061000 ps</b> (860 to 1061 ns). This is test 00, Policy B. Read the signals immediately before each rising clock edge. For other settings use the times printed in the log.</p>
+<h3>Practice for slide 10</h3><p class="thin">Recorded example from the two-wide run. Select a clock edge to rehearse your explanation.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><button class="copy" onclick="cue(0)">935 ns</button><button class="copy" onclick="cue(1)">945 ns</button><button class="copy" onclick="cue(2)">955 ns</button></div>
+<p id="demoCue" aria-live="polite" style="padding:16px;background:#e6f5ee;min-height:85px"></p>
+<script>function cue(i){document.getElementById('demoCue').textContent=[
+'Cycle 8. Two instructions start and one commits. PC 9 uses the floating-point unit while PC 10 uses an integer unit. Policy A only starts PC 9 here.',
+'Cycle 9. One instruction starts and two commit. Earlier instructions can finish while a new instruction starts.',
+'Cycle 10. Nothing starts or commits. The data wait signal is high. Both lanes have to wait because the next instruction needs a result.'][i]}cue(0)</script>
+<details><summary>How do I explain the result?</summary><p>We got the same answers for all 40 programs in nine configurations. On dep12, the scalar took 32 cycles and B took 20. At the same clock period, 32 divided by 20 gives 1.60 times speedup. We measured cycles only.</p></details></section>
 <details><summary>How do I read the waveform?</summary><ol>
-<li>Enable <b>Open EPWave after run</b> and run again. In the log, find the time range for your chosen program and policy.</li>
+<li>Enable <b>Open EPWave after run</b> and run again if needed. In the log, find the time range for your chosen program and policy.</li>
 <li>Choose <b>Get Signals</b> and open <code>tb.wave</code>. Start with <code>cycle</code>, <code>issued</code>, <code>committed</code> and <code>branch_redirect</code>.</li>
 <li>Use decimal for counters and ASCII for <code>policy</code>, <code>unit0</code> and <code>unit1</code>. The log uses ns. Multiply by 1,000 if the viewer shows ps.</li>
 </ol><p class="thin">The waveform records the first three programs. The two PC fields show the first two lanes. Use the cycle tables in the log to see all four lanes in the wider experiment.</p></details>
@@ -41,7 +52,7 @@ const modes=[
 ['2 · Dual issue',120,'Policy B lets an independent addition finish while an older multiply is still busy. In test 20, the next addition starts two cycles earlier.','Test 20    Scalar 15    A 13    B 11 cycles'],
 ['3 · Renaming',160,'Renaming keeps old and new register values in separate slots. Compare C with renaming disabled and enabled. The final answers must agree.',''],
 ['4 · Evaluation',360,'The three loops add 7 to the same 64 words. Compare the cycles under C as each loop processes one, two or four elements per iteration.','']];
-let selected=1;
+let selected=0;
 for(const n of [1,2,3,4,0]){
  const btn=document.createElement('button');btn.textContent=modes[n][0];btn.id='tab'+n;btn.onclick=()=>{selected=n;render()};el('tabs').append(btn)
 }
