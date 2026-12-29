@@ -22,11 +22,14 @@ All 360 runs passed with zero errors.
 
 ## Waveform Analysis
 
-| Cycle | Issued | Committed |
-|---|---:|---:|
-| 8 | 2 | 1 |
-| 9 | 1 | 2 |
-| 10 | 0 | 0 |
+The table shows the dep12 program under Policy B
+at issue width two.
+
+| Cycle | Issued | Committed | Data wait |
+|---|---:|---:|---|
+| 8 | 2 | 1 | No |
+| 9 | 1 | 2 | Yes |
+| 10 | 0 | 0 | Yes |
 
 ## Conclusion
 
