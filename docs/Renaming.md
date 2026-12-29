@@ -26,8 +26,3 @@ several programs by allowing independent
 instructions to execute earlier. However,
 the improvement depends on available execution
 units and instruction dependencies.
-then commit
-after u commit write this in the commit message
-
-
-Analyze register renaming and data hazards
