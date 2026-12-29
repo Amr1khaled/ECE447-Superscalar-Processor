@@ -3,11 +3,11 @@
 localparam SUITE_TESTS = 30;
 // Write n consecutive words at address a. The first word is on the left.
 task p(input integer a, input integer n, input [255:0] v);
-    for(i=0;i<n;i=i+1) suite[a+i]=v[32*(n-1-i) +: 32];
+    for(integer i=0;i<n;i=i+1) suite[a+i]=v[32*(n-1-i) +: 32];
 endtask
 // Expected memory starts as a copy of the initial data. Changes follow.
 task same(input integer a);
-    for(i=0;i<256;i=i+1) suite[a+544+i]=suite[a+256+i];
+    for(integer i=0;i<256;i=i+1) suite[a+544+i]=suite[a+256+i];
 endtask
 function [8*16:1] test_name(input integer k);
     case(k)
@@ -46,7 +46,7 @@ function [8*16:1] test_name(input integer k);
 endfunction
 task init_tests;
 begin
-    for(i=0;i<SUITE_TESTS*801;i=i+1) suite[i]=(i%801<256) ? 32'he0000000 : 0;
+    for(integer i=0;i<SUITE_TESTS*801;i=i+1) suite[i]=(i%801<256) ? 32'he0000000 : 0;
     // Test 00_dep12
     p(0,8,256'h74000006_77000002_71000003_79000004_7E000007_8E010000_8B010001_87010002);
     p(8,8,256'h04470000_C5EB0000_02440000_7D20FFFD_CA570000_7340FFFB_0F310000_DCA50000);
