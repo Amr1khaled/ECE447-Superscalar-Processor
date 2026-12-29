@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECE447 | Processor lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 "Segoe UI",Arial,sans-serif;color:#193243;background:#f4f6f5}main{max-width:960px;margin:auto;padding:0 24px 40px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}header{padding:23px 0;border-bottom:1px solid #cfdedb;font-size:14px}header b{display:flex;align-items:center;gap:12px}a{color:#006953;text-decoration:none;font-weight:650}a:hover{text-decoration:underline}h1{margin:24px 0 6px;font-size:clamp(28px,4vw,38px);line-height:1.16;letter-spacing:-1px}h2{font-size:19px;margin:0;letter-spacing:-.25px}p{margin:6px 0 12px;color:#455d6b}nav{display:flex;gap:7px;flex-wrap:wrap;margin:21px 0}button,select{line-height:1.4;font-family:inherit;font-weight:600;font-size:14px;padding:11px 14px;border-radius:8px;border:1px solid #bfcecb;background:white;color:#163445;cursor:pointer}nav button{flex:auto}button:hover,select:hover{background:#edf8f4}button[aria-pressed=true],.copy{background:#006851;color:white;border-color:#006851}.copy:hover{background:#00533f}section,details{background:white;border:1px solid #d6e0df;border-radius:13px;padding:20px 22px;margin:14px 0}.panes{display:grid;grid-template-columns:1fr 1fr;gap:12px}.panel{background:#f5f9f7;border:1px solid #dce6e3;border-radius:9px;padding:14px}.panel strong{display:block;font-family:Consolas,monospace}.kicker{font-size:11px;letter-spacing:1.15px;text-transform:uppercase;font-weight:700;color:#00715c}#status{font-size:14px;margin:12px 0 0;color:#056754}code{background:#eff5f2;color:#184d46;padding:2px 5px;border-radius:4px}textarea{display:block;width:100%;height:180px;margin-top:10px}textarea[hidden]{display:none}pre{color:#eefbf9;background:#122e40;border-radius:9px;padding:15px 18px;overflow:auto;font:14px/1.5 Consolas,monospace;margin-bottom:0}#goal{margin:7px 0}#insight{color:#e6f3fa;display:block;margin-bottom:10px}#pass{color:#8de8c2;font-weight:bold}summary{cursor:pointer;font-weight:650}.note{font-size:13px;color:#52707b}ol{padding-left:19px}li{margin:6px 0}.settings{margin-bottom:12px}select{padding:7px}label{font-size:13px;font-weight:600}.thin{font-size:14px}footer{margin:22px 0}svg{vertical-align:middle}@media(max-width:680px){main{padding:0 13px 20px}.panes{grid-template-columns:1fr}section,details{padding:16px}header{gap:10px}nav button{font-size:13px;padding:10px}pre{font-size:12px}}
+</style></head>
+<body><main>
+<header><b><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#006851"/><path d="M4 21H9V11H15V21H21V11H27" stroke="#c1f3df" stroke-width="2" fill="none"/></svg> ECE447 &nbsp; / &nbsp; Processor lab</b>
+<a href="https://www.edaplayground.com/" rel="noopener noreferrer" target="_blank">Open EDA Playground ↗</a></header>
+<h1>Run one milestone at a time</h1>
+<p>This page prepares the code. The simulation runs in EDA Playground.</p>
+<noscript>Enable JavaScript locally to copy the code or use the two .sv files in the playground folder.</noscript>
+<nav aria-label="Milestones" id="tabs"></nav>
+<section><div class="row settings"><h2>1. Paste the two files</h2><label>Issue width &nbsp;<select id="width"><option value="2">2 · Standard</option><option value="4">4 · Experiment</option></select></label></div>
+<p class="thin">Use <b>SystemVerilog/Verilog</b>, <b>Icarus Verilog 12.0</b> and <code>-g2012</code>. Leave automatic downloads and EPWave off for your first run.</p>
+<div class="panes">
+<div class="panel row"><div><span class="kicker">Left · testbench</span><strong>testbench.sv</strong></div><button class="copy" id="left">Copy left</button></div>
+<div class="panel row"><div><span class="kicker">Right · design</span><strong>design.sv</strong></div><button class="copy" id="right">Copy right</button></div>
+</div>
+<p role="status" id="status"></p><textarea id="manual" aria-label="Code to copy" readonly hidden></textarea></section>
+<section><div class="row"><h2>2. Press Run and check the log</h2><span id="tag" class="kicker"></span></div>
+<p id="goal"></p><pre><span id="insight"></span><span id="pass"></span></pre>
+<p class="note">These are expected results from the tested version. Your live run appears in the EDA Playground log.</p></section>
+<details><summary>How do I read the waveform?</summary><ol>
+<li>Enable <b>Open EPWave after run</b> and run again. In the log, find the time range for your chosen program and policy.</li>
+<li>Choose <b>Get Signals</b> and open <code>tb.wave</code>. Start with <code>cycle</code>, <code>issued</code>, <code>committed</code> and <code>branch_redirect</code>.</li>
+<li>Use decimal for counters and ASCII for <code>policy</code>, <code>unit0</code> and <code>unit1</code>. The log uses ns. Multiply by 1,000 if the viewer shows ps.</li>
+</ol><p class="thin">The waveform records the first three programs. The two PC fields show the first two lanes. Use the cycle tables in the log to see all four lanes in the wider experiment.</p></details>
+<details><summary>What belongs in the repository?</summary>
+<p class="thin">The Git bundle contains the source, test programs, a one-command regression, results and notes. Read README.md first. The five course folders are <code>rtl</code>, <code>tb</code>, <code>programs</code>, <code>scripts</code> and <code>docs</code>. Both copy-ready files live in <code>playground</code>.</p>
+<p class="thin">Use the Git history for your team's actual changes. The AI-assisted starting commit records the imported version.</p></details>
+<footer class="note">ECE447 · Superscalar processor · Icarus 12 · Seed 447 · 30 stored programs and 10 generated programs</footer>
+</main>
+<textarea hidden id="bench">@@BENCH@@</textarea><textarea hidden id="design">@@DESIGN@@</textarea>
+<script>
+const el=id=>document.getElementById(id);
+const modes=[
+['All four',360,'All 40 programs run under nine configurations. Each run checks registers, memory and the instruction count.','40 programs × 9 configurations'],
+['1 · Scalar',40,'The dependency test executes eight setup instructions, twelve sheet instructions and HALT. Dividing cycles by instructions gives CPI.','Dependency test   21 instructions   32 cycles   CPI 1.52'],
+['2 · Dual issue',120,'Policy B lets an independent addition finish while an older multiply is still busy. In test 20, the next addition starts two cycles earlier.','Test 20    Scalar 15    A 13    B 11 cycles'],
+['3 · Renaming',160,'Renaming keeps old and new register values in separate slots. Compare C with renaming disabled and enabled. The final answers must agree.',''],
+['4 · Evaluation',360,'The three loops add 7 to the same 64 words. Compare the cycles under C as each loop processes one, two or four elements per iteration.','']];
+let selected=1;
+for(const n of [1,2,3,4,0]){
+ const btn=document.createElement('button');btn.textContent=modes[n][0];btn.id='tab'+n;btn.onclick=()=>{selected=n;render()};el('tabs').append(btn)
+}
+function render(){
+ const [label,runs,goal,sample]=modes[selected], wide=el('width').value==='4';
+ modes.forEach((_,i)=>el('tab'+i).setAttribute('aria-pressed',String(i===selected)));
+ el('manual').hidden=true;
+ el('tag').textContent=label;
+ el('status').textContent='MILESTONE '+selected+'  ·  WIDTH '+el('width').value+'  ·  After changing either setting, replace only the left pane.';
+ el('goal').textContent=goal;
+ el('insight').textContent=selected===3?(wide?'Test 01    OFF 11    ON 10 cycles':'Test 01    OFF 13    ON 13 cycles\nTest 08    OFF 11    ON  8 cycles'):selected===4?(wide?'Policy C    ×1 387    ×2 227    ×4 196 cycles':'Policy C    ×1 388    ×2 229    ×4 183 cycles'):sample;
+ el('pass').textContent='ALL '+runs+' RUNS PASSED'
+}
+function source(side){
+ if(side==='right')return el('design').value;
+ return el('bench').value.replace('`define MILESTONE 0','`define MILESTONE '+selected).replace('`define WIDTH 2','`define WIDTH '+el('width').value)
+}
+async function copy(side){
+ const code=source(side),box=el('manual');box.hidden=true;
+ try{await navigator.clipboard.writeText(code);el('status').textContent='Copied. Replace the '+side+' pane in EDA Playground.'}
+ catch{box.hidden=false;box.value=code;box.focus();box.select();el('status').textContent='Press Ctrl+C, then replace the '+side+' pane in EDA Playground.'}
+}
+el('width').onchange=render;el('left').onclick=()=>copy('left');el('right').onclick=()=>copy('right');render();
+</script></body></html>

@@ -1,0 +1,191 @@
+VCD info: dumpfile dump.vcd opened for output.
+
+==================================================================
+ MILESTONE 1: scalar five-stage baseline
+==================================================================
+  PASS  scalar      mandatory programs       6 of 6 correct
+  PASS  scalar      directed and stored      24 of 24 correct
+  PASS  scalar      new random programs      10 of 10 correct
+
+  program         instructions  cycles    CPI
+  00_dep12                  21      32   1.52
+  01_rename8                14      18   1.29
+  02_bubble                 71      98   1.38
+  03_array1                386     582   1.51
+  04_array2                290     358   1.23
+  05_array4                242     278   1.15
+
+==================================================================
+ MILESTONE 2: in-order issue, policies A and B
+==================================================================
+  PASS  A           mandatory programs       6 of 6 correct
+  PASS  A           directed and stored      24 of 24 correct
+  PASS  A           new random programs      10 of 10 correct
+  PASS  B           mandatory programs       6 of 6 correct
+  PASS  B           directed and stored      24 of 24 correct
+  PASS  B           new random programs      10 of 10 correct
+
+  program          scalar      A      B   speedup A   speedup B
+  00_dep12             32     21     20        1.52        1.60
+  01_rename8           18     14     14        1.29        1.29
+  02_bubble            98     95     95        1.03        1.03
+  03_array1           582    457    457        1.27        1.27
+  04_array2           358    265    265        1.35        1.35
+  05_array4           278    201    201        1.38        1.38
+  20_policy_ab         15     13     11        1.15        1.36
+
+  Cycle table of 00_dep12 (instruction address:unit)
+  cycle  A                 B
+     1
+     2
+     3   0:INT0  1:INT1    0:INT0  1:INT1
+     4   2:INT0  3:INT1    2:INT0  3:INT1
+     5   4:INT0  5:LSU     4:INT0  5:LSU
+     6   6:LSU             6:LSU
+     7   7:LSU   8:INT0    7:LSU   8:INT0
+     8   9:FP              9:FP    10:INT0
+     9   10:INT0           11:INT0
+    10
+    11   11:INT0 12:FP     12:FP   13:INT0
+    12   13:INT0           14:INT0
+    13
+    14   14:INT0 15:FP     15:FP   16:INT0
+    15   16:INT0           17:INT0 18:INT1
+    16                     19:INT0 20:CTRL
+    17
+    18   17:INT0 18:INT1
+    19   19:INT0 20:CTRL
+    20
+    21
+
+  Cycle table of 01_rename8 (instruction address:unit)
+  cycle  A                 B
+     1
+     2
+     3   0:INT0  1:INT1    0:INT0  1:INT1
+     4   2:INT0  3:INT1    2:INT0  3:INT1
+     5   4:INT0  5:INT1    4:INT0  5:INT1
+     6   6:INT0            6:INT0
+     7   7:INT0            7:INT0
+     8
+     9   8:INT0  9:INT1    8:INT0  9:INT1
+    10   10:INT0           10:INT0
+    11   11:INT0 12:INT1   11:INT0 12:INT1
+    12   13:CTRL           13:CTRL
+    13
+    14
+
+==================================================================
+ MILESTONE 3: out-of-order issue and register renaming, policy C
+==================================================================
+  PASS  C           mandatory programs       6 of 6 correct
+  PASS  C           directed and stored      24 of 24 correct
+  PASS  C           new random programs      10 of 10 correct
+  PASS  C-norename  mandatory programs       6 of 6 correct
+  PASS  C-norename  directed and stored      24 of 24 correct
+  PASS  C-norename  new random programs      10 of 10 correct
+
+  program            B   C without renaming   C with renaming   speedup C
+  00_dep12           20                   20                20        1.60
+  01_rename8         14                   13                13        1.38
+  02_bubble          95                   95                79        1.24
+  03_array1         457                  457               388        1.50
+  04_array2         265                  265               229        1.56
+  05_array4         201                  199               183        1.52
+  07_war             11                   11                10        1.20
+  08_waw             11                   11                 8        1.38
+
+  Cycle table of 01_rename8 (instruction address:unit)
+  cycle  C-norename        C
+     1
+     2
+     3   0:INT0  1:INT1    0:INT0  1:INT1
+     4   2:INT0  3:INT1    2:INT0  3:INT1
+     5   4:INT0  5:INT1    4:INT0  5:INT1
+     6   6:INT0            6:INT0
+     7   7:INT0  9:INT1    7:INT0  8:INT1
+     8   10:INT0           9:INT0
+     9   8:INT0  12:INT1   10:INT0 12:INT1
+    10   11:INT0 13:CTRL   11:INT0 13:CTRL
+    11
+    12
+    13
+
+==================================================================
+ MILESTONE 4: performance evaluation
+==================================================================
+  PASS  A           all programs             40 of 40 correct
+  PASS  B           all programs             40 of 40 correct
+  PASS  C           all programs             40 of 40 correct
+  PASS  C-norename  all programs             40 of 40 correct
+  PASS  C-1alu      all programs             40 of 40 correct
+  PASS  C-window4   all programs             40 of 40 correct
+  PASS  C-unitlat   all programs             40 of 40 correct
+  PASS  scalar-unit all programs             40 of 40 correct
+
+  IPC              scalar      A      B      C
+  00_dep12          0.66   1.00   1.05   1.05
+  01_rename8        0.78   1.00   1.00   1.08
+  02_bubble         0.72   0.75   0.75   0.90
+  03_array1         0.66   0.84   0.84   0.99
+  04_array2         0.81   1.09   1.09   1.27
+  05_array4         0.87   1.20   1.20   1.32
+
+  Speedup               A      B      C   C-1alu  C-window4
+  00_dep12           1.52   1.60   1.60     1.60       1.33
+  01_rename8         1.29   1.29   1.38     1.06       1.20
+  02_bubble          1.03   1.03   1.24     1.24       1.13
+  03_array1          1.27   1.27   1.50     1.50       1.28
+  04_array2          1.35   1.35   1.56     1.54       1.21
+  05_array4          1.38   1.38   1.52     1.52       1.20
+
+  Cycles without any issue, by cause
+  program         policy    data  resource  branch  other
+  00_dep12        A            4         0       0      4
+                  B            2         0       0      6
+                  C            0         0       0      7
+  01_rename8      A            1         0       0      4
+                  B            1         0       0      4
+                  C            0         0       0      5
+  02_bubble       A           21         0       6      4
+                  B           21         0       6      4
+                  C            7         5       6      4
+  03_array1       A          128         0       3      4
+                  B          128         0       3      4
+                  C            0        63       1      4
+  04_array2       A           32         0       3      4
+                  B           32         0       3      4
+                  C            0        59       1      4
+  05_array4       A            0         0       3      4
+                  B            0         0       3      4
+                  C            0        15       3      4
+
+  Test 14 JUMP | empty recovery cycles: scalar 2, A 1, B 1, C 1
+
+  Unit utilization, policy C (percent)
+  program            ALUs     FP    LSU
+  00_dep12           35.0   15.0   15.0
+  01_rename8         50.0    0.0    0.0
+  02_bubble          15.2    0.0   32.9
+  03_array1          16.8    0.0   33.0
+  04_array2          21.4    0.0   55.9
+  05_array4          22.4    0.0   69.9
+
+==================================================================
+ RESULT
+==================================================================
+  Issue width 2, 40 programs, 0 errors
+  Where to look in EPWave (times in ns):
+    00_dep12        scalar      20 to 341
+    00_dep12        A          630 to 841
+    00_dep12        B          860 to 1061
+    00_dep12        C         1080 to 1281
+    01_rename8      scalar    2180 to 2361
+    01_rename8      A         2580 to 2721
+    01_rename8      B         2740 to 2881
+    01_rename8      C         2900 to 3031
+    02_bubble       scalar    3710 to 4691
+    02_bubble       A         5710 to 6661
+    02_bubble       B         6680 to 7631
+    02_bubble       C         7650 to 8441
+  ALL 360 RUNS PASSED
